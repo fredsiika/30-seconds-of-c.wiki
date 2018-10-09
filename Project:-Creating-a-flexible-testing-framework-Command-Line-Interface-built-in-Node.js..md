@@ -13,9 +13,9 @@ The best time to write docs for newbies is when you've just figured something ou
 
 Node.js has a great tool for creating interactive tutorials for novice programmers called CLI Daddy. Unfortunately, it can be hard to figure out how CLI Daddy works when you're still at that newbie stage where you have the insight to offer. This post will be a brief intro to the functionality of this CLI and help you figure out how to create your own lessons, contribute to coding problems and even write your own test cases.
 
-**More importantly,** this document will serve as a roadmap and public documentation for the team at [@30SecondsofC](https://github.com/fredsiika/30-seconds-of-c) as we build out this new project.   
+**More importantly,** this document will serve as a roadmap and public documentation for the team at [@30SecondsofC](https://github.com/fredsiika/30-seconds-of-c) as we build out this new project.
 
-**TL;DR** Download the [Demo Workshopper](https://github.com/fredsiika/demo-workshopper) repo to get a working skeleton lesson.
+#### **TL;DR** Download the [Demo Workshopper](https://github.com/fredsiika/demo-workshopper) repo to get a working skeleton lesson.
 ---
 ## How CLI Daddy Works 
 
@@ -114,17 +114,30 @@ workshopper({
     subtitle    : '🔌 30 Seconds of C Programming on the Command Line!',
     appDir      : __dirname,
     menuItems   : [],
-    exerciseDir : fpath('./exercises/')
+    exerciseDir : fpath('./exercises/');
 });
 ```
-You may also want to run <code>npm link</code> to make <code>cli-daddy</code> available as a command. 
+---
+**OPTIONAL:**
+You may also want to run <code>npm link</code> to make <code>cli-daddy</code> available as a command executable. 
 If you don't, you can still run the command using <code>node cli-daddy.js</code>.
+```sh
+npm link
+Output:
+/nfs/2018/f/fredsiika/.npm-global/bin/cli-daddy -> /nfs/2018/f/fredsiika/.npm-global/lib/node_modules/cli-daddy/demo-workshopper.js
+/nfs/2018/f/fredsiika/.npm-global/lib/node_modules/cli-daddy -> /nfs/2018/f/fredsiika/Projects/demo-workshopper
+```
+---
+3. Run <code>npm install</code> to install the <code>./node_modules</code> directory.
 
-3. Run <code>npm install</code> to install the <code>./node_modules</code> directory then,
+**NEXT**
 
-4. Add <code>exercises/menu.json</code>. 
-This is an array of exercise titles.
-
+4. Add <code>exercises/menu.json</code> file which is an array of exercise titles.
+```sh
+mkdir exercises
+cd exercises
+touch menu.json
+```  
 Here's an example of my <code>menu.json</code> file.
 ```json
 [
@@ -143,10 +156,18 @@ Here's an example of my <code>menu.json</code> file.
 You can automatically use the menu to generate the exercise files by running:
 ```sh
 node_modules/workshopper/bin/makews.js exercises/menu.json
+Output:
+/nfs/2018/f/fredsiika/Projects/demo-workshopper/exercises/menu.json /nfs/2018/f/frsiika/Projects/demo-workshopper/exercises
+Making Hello Daddy ...
+Making FLOW CONTROL ...
+Making FUNCTIONS ...
+Making ARRAYS ...
+Making C POINTERS ...
+Making STRUCTURE AND FILE ...
+Making ADDITIONAL RESOURCES ...
 ```
-  
 <script src="https://gist.github.com/linclark/2626ed3e3de7a870edcc.js"></script>
-  <p>Or you can create the empty files in the <code>exercise</code> directory manually:</p>
+Or you can create the empty files in the <code>exercise</code> directory manually:
   <div class="tree well">
       <ul>
           <li class="parent_li"><span>test_exercise</span>
@@ -162,17 +183,30 @@ node_modules/workshopper/bin/makews.js exercises/menu.json
           </li>
       </ul>
   </div>
-<li><p>Run your lesson with <code>node demo-workshopper.js</code>. You should get a menu like the following.</p>
+6. Run your lesson with <code>node cli-daddy.js</code>. 
+You should get a menu like the following.
       <img src="/images/blog/2014/demo-workshopper-menu.png" />
-      </li>
-      </ol>
-
-<h2>Figure out your solution</h2>
-      <p>I like to start each of my workshopper excercises by figuring out what solution I want the learner to find. For example, here's a solution from the makemehapi lesson:</p>
+    
+## Figure out your solution
+I like to start each of my workshopper excercises by figuring out what solution I want the learner to find. 
+For example, here's a solution from the makemehapi lesson:
 
 <script src="http://gist-it.appspot.com/github/linclark/demo-workshopper/blob/master/exercises/test_exercise/solution/solution.js"></script>
+```js
+var Hapi = require('hapi');
+var path = require('path');
 
-      <p>Put your solution in the <code>solution/solution.js</code> file.</p>
+var server = Hapi.createServer('localhost', Number(process.argv[2] || 8080));
+server.route({
+    method: 'GET',
+    path: '/',
+    handler: {
+        file: path.join(__dirname, '/index.html')
+    }
+});
+server.start();
+```
+Put your solution in the <code>solution/solution.js</code> file.
 
 <p>In the example above, there is another file which is required for the solution to work, <code>index.html</code>. Because the path uses <code>__dirname</code>, the server is going to be looking for the file in the same directory as the currently running script (solution.js when running the solution, program.js when running the submission).</p>
 
