@@ -210,21 +210,68 @@ Put your solution in the <code>solution/solution.js</code> file.
 
 <p>In the example above, there is another file which is required for the solution to work, <code>index.html</code>. Because the path uses <code>__dirname</code>, the server is going to be looking for the file in the same directory as the currently running script (solution.js when running the solution, program.js when running the submission).</p>
 
-<h2>Get it running</h2>
-<p>In order to actually run this code from demo-workshopper.js, we need to add code to exercise.js. For the most part, you can simply copy exercise.js from one exercise to another. The two parts that are likely to vary between exercises are the setup and processing.</p>
+## Get it running
+In order to actually run this code from demo-workshopper.js, we need to add code to exercise.js. For the most part, you can simply copy exercise.js from one exercise to another. The two parts that are likely to vary between exercises are the setup and processing.
 
-<p>I'm not going to include the full code here, but you can see it in the <a href="https://github.com/linclark/demo-workshopper/blob/master/exercises/test_exercise/exercise.js">exercise.js</a> file.</p>
-<h3>addSetup</h3>
-<p>In the setup callback, you can add arguments to be passed to the solution and submission processes. For example, because we're testing the output of the servers that the submission and solution are creating, we will need a port for each of these servers to listen on. We generate two ports and add one to each of the arguments arrays, this.submissionArgs and this.solutionArgs. You'll see that in the solution, we use this argument in the call to createServer.</p>
+I'm not going to include the full code here, but you can see it in the <a href="https://github.com/linclark/demo-workshopper/blob/master/exercises/test_exercise/exercise.js">exercise.js</a> file.</p>
+
+### addSetup
+- Set up dependencies
+```js
+var through2 = require('through2');
+var hyperquest = require('hyperquest');
+var bl = require('bl');
+var exercise = require('workshopper-exercise')();
+var filecheck = require('workshopper-exercise/filecheck');
+var execute = require('workshopper-exercise/execute');
+var comparestdout = require('workshopper-exercise/comparestdout');
+```
+In the setup callback, you can add arguments to be passed to the solution and submission processes. 
+For example, because we're testing the output of the servers that the submission and solution are creating, we will need a port for each of these servers to listen on. 
+```js
+// the output will be long lines so make the comparison take that into account
+exercise.longCompareOutput = true;
+
+// checks that the submission file actually exists
+exercise = filecheck(exercise);
+
+// execute the solution and submission in parallel with spawn()
+exercise = execute(exercise);
+```
+- We generate two ports. 
+```js
+function rndport() {
+    return 1024 + Math.floor(Math.random() * 64511);
+}
+```
+- Add one to each of the arguments arrays, <code>this.submissionArgs</code>, and <code>this.solutionArgs.</code>
+```js 
+// set up the data file to be passed to the submission
+exercise.addSetup(function (mode, callback) {
+
+    this.submissionPort = rndport();
+    this.solutionPort = this.submissionPort + 1;
+
+    this.submissionArgs = [this.submissionPort];
+    this.solutionArgs = [this.solutionPort];
+
+    process.nextTick(callback);
+});
+```
+You'll see that in the solution, we use this argument in the call to createServer.
 
 <script src="http://gist-it.appspot.com/github/linclark/demo-workshopper/blob/master/exercises/test_exercise/exercise.js?slice=22:32"></script>
 
-<p>You also might want to add other steps to this setup process. For example, in the proxies exercise for makemehapi, a third server is created so that both the submission and solution servers can proxy to it.</p>
-      <h3>addProcessor</h3>
-      <p>The processor tells workshopper how to test the solution. Sometimes just getting the output of a script is good enough, in which case you don't need to add a processor. However, there are many times that you need to do something else to really test.</p>
-      <p>In the example of the Hapi server, we need to run requests against a particular URL to see what the response is. The processor in the example below does that.</p>
-<script src="http://gist-it.appspot.com/github/linclark/demo-workshopper/blob/master/exercises/test_exercise/exercise.js?slice=35:83"></script>
-      <p>Once you've added your setup and processor, you can try running your solution to make sure that it gives you the expected output. You should also try copying the solution files to another directory and running the verify command.</p>
+You also might want to add other steps to this setup process. 
+For example, in the proxies exercise for makemehapi, a third server is created so that both the submission and solution servers can proxy to it.
 
-<h2>Flesh out your problem description</h2>
-<p>Now that you have your solution in place, you need to write a problem description that will help guide people to getting to that solution.</p>
+### addProcessor
+The processor tells workshopper how to test the solution. Sometimes just getting the output of a script is good enough, in which case you don't need to add a processor. However, there are many times that you need to do something else to really test.
+
+In the example of the Hapi server, we need to run requests against a particular URL to see what the response is. The processor in the example below does that
+<script src="http://gist-it.appspot.com/github/linclark/demo-workshopper/blob/master/exercises/test_exercise/exercise.js?slice=35:83"></script>
+
+Once you've added your setup and processor, you can try running your solution to make sure that it gives you the expected output. You should also try copying the solution files to another directory and running the verify command.
+
+## Flesh out your problem description
+Now that you have your solution in place, **you need to write a problem description that will help guide people to getting to that solution.**
