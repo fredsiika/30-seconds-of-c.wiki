@@ -96,21 +96,56 @@ The example in the above is pretty minimal. There are also other options that yo
 }
 ```
 2. Add your executable file (e.g. learnyounode for the Learn You Node lesson). 
-When this is run, it will display the menu for your lesson. It will also be used for the run and verify commands. The filename is indicated in package.json with the <code>bin</code> key.</p>
+When this is run, it will display the menu for your lesson. It will also be used for the **run** and **verify** commands. The filename is indicated in package.json with the <code>bin</code> key.</p>
 
-              <script src="http://gist-it.appspot.com/github/linclark/demo-workshopper/blob/master/demo-workshopper.js"></script>
+```json
+#!/usr/bin/env node
 
-              <p>You may also want to run <code>npm link</code> to make <code>demo-workshopper</code> available as a command. If you don't, you can still run the command using <code>node demo-workshopper.js</code>.</p></li>
-          <li><p>Run npm install</p></li>
+const workshopper = require('workshopper'),
+      path        = require('path')
 
-<li><p>Add <code>exercises/menu.json</code>. This is an array of excercise titles.</p>
-  <script src="http://gist-it.appspot.com/github/linclark/demo-workshopper/blob/master/exercises/menu.json"></script>
-</li>
+function fpath (f) {
+    return path.join(__dirname, f)
+}
 
-<li><p>Add a skeleton for an exercise. Each exercise in the menu will have a corresponding directory, which is a lowercase version of the name in the menu.</p>
+workshopper({
+    name        : 'cli-daddy',
+    title       : 'CLI DADDY',
+    subtitle    : '🔌 30 Seconds of C Programming on the Command Line!',
+    appDir      : __dirname,
+    menuItems   : [],
+    exerciseDir : fpath('./exercises/')
+});
+```
+You may also want to run <code>npm link</code> to make <code>cli-daddy</code> available as a command. 
+If you don't, you can still run the command using <code>node cli-daddy.js</code>.
 
-  <p>You can automatically use the menu to generate the exercise files by running:</p>
-  <script src="https://gist.github.com/linclark/2626ed3e3de7a870edcc.js"></script>
+3. Run <code>npm install</code> to install the <code>./node_modules</code> directory then,
+
+4. Add <code>exercises/menu.json</code>. 
+This is an array of exercise titles.
+
+Here's an example of my <code>menu.json</code> file.
+```json
+[
+	"Hello Daddy",
+	"FLOW CONTROL",
+	"FUNCTIONS",
+	"ARRAYS",
+	"C POINTERS",
+	"STRUCTURE AND FILE",
+	"ADDITIONAL RESOURCES"
+]
+```
+
+5. Add a skeleton for an exercise. Each exercise in the menu will have a corresponding directory, which is a lowercase version of the name in the menu.
+
+You can automatically use the menu to generate the exercise files by running:
+```sh
+node_modules/workshopper/bin/makews.js exercises/menu.json
+```
+  
+<script src="https://gist.github.com/linclark/2626ed3e3de7a870edcc.js"></script>
   <p>Or you can create the empty files in the <code>exercise</code> directory manually:</p>
   <div class="tree well">
       <ul>
