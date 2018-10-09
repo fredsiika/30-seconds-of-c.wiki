@@ -1,9 +1,11 @@
-# CLI Daddy   
-A flexible terminal workshop runner framework
-<p>[30 Seconds of C](https://github.com/fredsiika/30-seconds-of-c)Programming on the Command Line!</p>
+# CLI Daddy 
+#### A flexible terminal workshop runner framework
 ---
-**title:** Creating a flexible testing framework Command Line Interface built in Node.js. 
-**date:** 2018-OCT-08
+🔌 [30 Seconds of C](https://github.com/fredsiika/30-seconds-of-c) Programming on the Command Line!
+### Goal:
+Creating a flexible testing framework Command Line Interface built in Node.js.
+ 
+**Date:** 2018-OCT-08
 
 ## High-level overview 
 
@@ -114,8 +116,8 @@ workshopper({
     subtitle    : '🔌 30 Seconds of C Programming on the Command Line!',
     appDir      : __dirname,
     menuItems   : [],
-    exerciseDir : fpath('./exercises/');
-});
+    exerciseDir : fpath('./exercises/')
+})
 ```
 ---
 **OPTIONAL:**
