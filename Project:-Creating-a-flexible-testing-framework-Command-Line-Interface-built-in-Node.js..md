@@ -1,36 +1,102 @@
 # CLI Daddy   
----
+A flexible terminal workshop runner framework
 <p>[30 Seconds of C](https://github.com/fredsiika/30-seconds-of-c)Programming on the Command Line!</p>
 ---
-A flexible terminal workshop runner framework
----
-title: Authoring Node.js tutorials on the Command Line Interface
-date: 2018-10-08
----
-## High-level overview
----
+**title:** Creating a flexible testing framework Command Line Interface built in Node.js. 
+**date:** 2018-OCT-08
+
+## High-level overview 
+
 CLI Daddy is essentially a test-runner with a fancy terminal UI. The Workshopper package itself is largely concerned with the menu system and some of the basic command-line parsing. Much of the work for executing the exercise validation is handled by workshopper-exercise.
----
+
 The best time to write docs for newbies is when you've just figured something out yourself. It gives you a unique vantage point on where things are confusing.
 
-Node.js has a great tool for creating interactive tutorials for newbies called workshopper. Unfortunately, it can be hard to figure out how workshopper works when you're still at that beginner stage where you have insight to offer. This post will help you figure out how to contribute exercises or even create your own lesson.
+Node.js has a great tool for creating interactive tutorials for novice programmers called CLI Daddy. Unfortunately, it can be hard to figure out how CLI Daddy works when you're still at that newbie stage where you have the insight to offer. This post will be a brief intro to the functionality of this CLI and help you figure out how to create your own lessons, contribute to coding problems and even write your own test cases.
 
-**TL;DR** Download the [demo-workshopper](https://github.com/fredsiika/demo-workshopper) repo to get a working skeleton lesson.
+**More importantly,** this document will serve as a roadmap and public documentation for the team at [@30SecondsofC](https://github.com/fredsiika/30-seconds-of-c) as we build out this new project.   
 
+**TL;DR** Download the [Demo Workshopper](https://github.com/fredsiika/demo-workshopper) repo to get a working skeleton lesson.
+---
 ## How CLI Daddy Works 
 
-<p>A workshopper lesson can have multiple exercises. Each exercise consists of a problem (e.g. get the first argument to a script and uppercase it) and the suggested solution to the problem.</p>
+A workshopper lesson can have multiple exercises. Each exercise consists of a problem (e.g. get the first argument to a script and uppercase it) and the suggested solution to the problem.
 
-<p>The user will work on their submission in a <code>program.js</code> file in their own directory (the submission directory). When the user runs the verify command, workshopper will create two processes, one for the submission (<code>program.js</code>) and one for the solution (<code>solution.js</code>) and will pass arguments to both. It will then compare the outputs from the two processes to see whether they match.</p>
+The user will work on their submission in a <code>program.js</code> file in their own directory (the submission directory). When the user runs the verify command, workshopper will create two processes, one for the submission (<code>program.js</code>) and one for the solution (<code>solution.js</code>) and will pass arguments to both. It will then compare the outputs from the two processes to see whether they match.
 
-  <h2>Basic setup</h2>
-      <ol>
-          <li><p>Add your <code>package.json</code> file, which will include the workshopper modules that you will be using, as well as any additional modules that will be used in solutions.</p>
+## Basic setup
+1. Add your <code>package.json</code> file, which will include the workshopper modules that you will be using, as well as any additional modules that will be used in solutions. Here's a example:
+```json
+{
+  "name": "cli-daddy",
+  "version": "1.0.4",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/fredsiika/cli-daddy"
+  },
+  "license": "BSD-3-Clause",
+  "bin": "./demo-workshopper.js",
+  "dependencies": {
+    "workshopper": "1.x",
+    "workshopper-exercise": "^0.2.2",
+    "workshopper-wrappedexec": "^0.1.1",
+    "workshopper-boilerplate": "0.0.1",
+    "hyperquest": "0.1.x",
+    "hapi": "6.x.x",
+    "colors-tmpl": "^1.0.0",
+    "through2": "^0.4.1",
+    "bl": "^0.8.0"
+  },
+  "scripts": {
+          "daddy": "node ./cli-daddy.js",
+          "daddy run test": "node ./cli-daddy.js run",
+          "daddy submit": "node ./cli-daddy.js verify",
+          "daddy help": "node ./cli-daddy.js help"
+  }
+}
+```
 
-<script src="http://gist-it.appspot.com/github/linclark/demo-workshopper/blob/master/package.json"></script>
-
-              <p>The example in the demo-workshopper repository is pretty minimal. There are also other options that you can use, such as help and credits. You can see examples in the <a href="https://github.com/rvagg/workshopper/blob/master/package.json">learnyounode package.json</a>.</p></li>
-          <li><p>Add your executable file (e.g. learnyounode for the Learn You Node lesson). When this is run, it will display the menu for your lesson. It will also be used for the run and verify commands. The filename is indicated in package.json with the <code>bin</code> key.</p>
+The example in the above is pretty minimal. There are also other options that you can use, such as help and credits. You can see examples taken from a similar workshop framework [learnyounode](https://github.com/rvagg/workshopper/blob/master/package.json) which has tutorials on Node.js from the command line.
+```json
+{
+  "name": "workshopper",
+  "version": "2.7.0",
+  "description": "A terminal workshop runner framework",
+  "main": "./workshopper.js",
+  "author": "Rod Vagg <rod@vagg.org> (https://github.com/rvagg)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rvagg/workshopper.git"
+  },
+  "license": "MITNFA",
+  "dependencies": {
+    "chalk": "~0.4.0",
+    "colors-tmpl": "~0.1.0",
+    "i18n-core": "^1.3.2",
+    "map-async": "~0.1.1",
+    "mkdirp": "~0.3.5",
+    "msee": "~0.1.1",
+    "optimist": "~0.6.1",
+    "terminal-menu": "^2.1.1",
+    "visualwidth": "~0.0.1",
+    "xtend": "~3.0.0"
+  },
+  "bugs": {
+    "url": "https://github.com/rvagg/workshopper/issues"
+  },
+  "homepage": "https://github.com/rvagg/workshopper",
+  "directories": {
+    "example": "examples"
+  },
+  "devDependencies": {
+    "workshopper-exercise": "^1.1.0"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
+```
+2. Add your executable file (e.g. learnyounode for the Learn You Node lesson). 
+When this is run, it will display the menu for your lesson. It will also be used for the run and verify commands. The filename is indicated in package.json with the <code>bin</code> key.</p>
 
               <script src="http://gist-it.appspot.com/github/linclark/demo-workshopper/blob/master/demo-workshopper.js"></script>
 
